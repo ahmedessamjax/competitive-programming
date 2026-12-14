@@ -1,0 +1,73 @@
+#include "Question.h"
+#include <iostream>
+using namespace std;
+
+Question::Question()
+    : parentId(-1), id(-1), from(-1), to(-1), order(0), ans(" "), body(" "),
+      anonymousQuestion(false) {}
+
+Question::Question(int parentId, int id, int from, int to, string body,
+                   string ans, bool anonymousQuestion)
+    : parentId(parentId), id(id), from(from), to(to), body(body), ans(ans),
+      anonymousQuestion(anonymousQuestion) {}
+
+Question &Question::operator=(const Question &anotherQuestion) {
+  this->parentId = anotherQuestion.parentId;
+  this->id = anotherQuestion.id;
+  this->from = anotherQuestion.from;
+  this->to = anotherQuestion.to;
+  this->body = anotherQuestion.body;
+  this->from = anotherQuestion.from;
+  this->anonymousQuestion = anotherQuestion.anonymousQuestion;
+  this->order = anotherQuestion.order;
+  return *this;
+}
+
+Question::Question(const vector<string> &tokens) {
+  this->parentId = stoi(tokens[0]);
+  this->id = stoi(tokens[1]);
+  this->from = stoi(tokens[2]);
+  this->to = stoi(tokens[3]);
+  this->body = tokens[4];
+  this->ans = tokens[5];
+  this->anonymousQuestion = stoi(tokens[6]);
+}
+
+string Question::getAns() { return this->ans; }
+bool Question::getAnonymous() { return this->anonymousQuestion; }
+string Question::getBody() { return this->getBody(); }
+
+void Question::print(bool thread) {
+  if (this->parentId != -1 && thread) {
+    printThreadQuestion();
+    return;
+  }
+  printBody();
+  printAns();
+}
+
+int Question::getId() { return this->id; }
+int Question::getFromId() { return this->from; }
+int Question::getToId() { return this->to; }
+int Question::getParentId() { return this->parentId; }
+
+void Question::printThreadQuestion() {
+  cout << string(10, ' ') << "Thread: ";
+  this->printBody();
+  cout << string(10, ' ') << "Thread: ";
+  this->printAns();
+}
+
+void Question::setAns(string ans) { this->ans = ans; }
+
+void Question::printBody() {
+  string fromString = "user id(" + to_string(this->from) + ")";
+  if (this->from == -1)
+    fromString = "ANONNYMOUS";
+  printf("Question ID(%d) from %s  Question: %s.\n", this->id, fromString,
+         this->body);
+}
+
+void Question::printAns() {
+  printf("%s Answer: %s\n\n", string(10, ' '), this->ans);
+}
