@@ -8,7 +8,7 @@ void System::start() {
   loginMenu(user);
 }
 
-void System::printLoginMenu() {
+void System::printLoginMenu() const {
   string indent(10, ' ');
   cout << "Menu:\n";
   vector<string> logins = {"1: Login", "2: Sign Up"};
@@ -24,15 +24,15 @@ void System::loginMenu(User &user) {
     printLoginMenu();
     int option;
     cin >> option;
-      if (option == 1)
-        success = uManager.login(user);
-      else
-        uManager.signup(user);
+    if (option == 1)
+      success = uManager.login(user);
+    else
+      uManager.signup(user);
   }
   optionsMenu(user);
 }
 
-void System::printOptionsMenu() {
+void System::printOptionsMenu() const {
 
   vector<string> menu = {"1: Print Questions to Me",
                          "2: Print Questions From Me",
@@ -47,7 +47,7 @@ void System::printOptionsMenu() {
   cout << "Enter number in range [1-8]: ";
 }
 
-void System::optionsMenu(User &user) {
+void System::optionsMenu(User &user)  {
   bool success = false;
   while (!success) {
     printOptionsMenu();

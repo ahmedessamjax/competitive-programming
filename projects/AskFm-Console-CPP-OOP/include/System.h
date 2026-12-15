@@ -11,9 +11,9 @@ private:
   UsersManager uManager;
   QuesitonsManager qManager;
   void loginMenu(User &);
-  void printLoginMenu();
+  void printLoginMenu() const;
   void optionsMenu(User &);
-  void printOptionsMenu();
+  void printOptionsMenu() const;
 
 public:
   void start();
