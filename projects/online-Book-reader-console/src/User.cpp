@@ -24,3 +24,5 @@ string User::getType() {
     type = "Admin";
   return type;
 }
+
+string User::getName() { return this->name; }

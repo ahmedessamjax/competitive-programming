@@ -47,6 +47,24 @@ User UserManager::signUp() {
   cin >> email;
   users.push_back(User(username, password, name, email));
   numberOfUsers++;
+  return users[numberOfUsers - 1];
 }
 
+User UserManager::handleLogin() {
+  bool loop = true;
+  User currentUser;
+  while (loop) {
+    cout << "Enter number in range [1-2]: ";
+    int choice;
+    cin >> choice;
+    if (!(choice >= 1 and choice <= 2))
+      continue;
+    loop = false;
+    if (choice == 1)
+      currentUser = login();
+    else
+      currentUser = signUp();
+  }
+  return currentUser;
+}
 int UserManager::getNumberOfUsers() { return users.size(); }

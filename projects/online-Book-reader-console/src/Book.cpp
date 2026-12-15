@@ -8,3 +8,5 @@ Book::Book(string isbn, string title, string authorName, int numberOfPages,
   this->numberOfPages = numberOfPages;
   this->pages = pages;
 }
+
+int Book::getNumberOfPages() { return this->numberOfPages; }

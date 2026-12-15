@@ -5,7 +5,9 @@ private:
   vector<Book> books;
 
 public:
-  BookManager() = delete;
+  // BookManager() = delete;
   void printAll();
   Book selectBook(int);
+  int getSize();
+  void addBook();
 };

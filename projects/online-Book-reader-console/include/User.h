@@ -11,14 +11,15 @@ protected:
   string name;
   string email;
   type usertype;
-  string getUsername();
-  string getPassword();
-  void viewProfile();
 
 public:
   User();
   User(string, string, string, string, type = type::CUSTOMER);
+  string getPassword();
+  string getUsername();
   string getType();
+  string getName();
+  void viewProfile();
 
   virtual ~User() = default;
 };

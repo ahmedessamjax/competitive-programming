@@ -5,10 +5,15 @@
 class SessionManager {
 private:
   vector<Session> sessions;
+  int CurrentPage;
 
 public:
-  SessionManager() = delete;
+  // SessionManager() = delete;
   void printAll();
+  void insert(Session&);
   Session selectSession(int);
+  void startSession(Session&);
+  void sessionMenu();
   int getNumberOfSession();
+  Session& findSession(int);
 };
