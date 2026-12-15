@@ -1,0 +1,52 @@
+#include "UserManager.h"
+#include <iostream>
+using namespace std;
+
+UserManager::UserManager() {
+  this->users.push_back(User("ahmed", "111", "ahmedessam", "ahmed@mail.com"));
+  this->numberOfUsers = 1;
+}
+
+void UserManager::printAll() {
+  for (int i = 0; i < this->users.size(); i++) {
+    this->users[i].viewProfile();
+  }
+}
+int UserManager::userExist(string &username, string &password) {
+  for (int i = 0; i < this->users.size(); i++) {
+    if (users[i].getUsername() == username &&
+        users[i].getPassword() == password) {
+      return i;
+    }
+  }
+  return -1;
+}
+User UserManager::login() {
+  while (true) {
+    cout << "Enter your username & password: ";
+    string username, password;
+    cin >> username;
+    cin >> password;
+    int userIdx = userExist(username, password);
+    if (userIdx != -1)
+      return this->users[userIdx];
+    cout << "Wrong username or password Try again\n";
+  }
+}
+
+User UserManager::signUp() {
+  cout << "Enter username (no spaces): ";
+  string username, password;
+  cin >> username;
+  cout << "Enter password (no spaces): ";
+  cin >> password;
+  cout << "Enter name (no spaces): ";
+  string name, email;
+  cin >> name;
+  cout << "Enter email (no spaces): ";
+  cin >> email;
+  users.push_back(User(username, password, name, email));
+  numberOfUsers++;
+}
+
+int UserManager::getNumberOfUsers() { return users.size(); }
