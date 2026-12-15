@@ -28,7 +28,8 @@ void UsersManager::init() {
   this->userCount = users.size();
 }
 
-vector<string> UsersManager::splitString(stringstream &ss, char delimiter) {
+vector<string> UsersManager::splitString(stringstream &ss,
+                                         char delimiter) const {
   string token;
   vector<string> tokens;
   while (getline(ss, token, delimiter)) {
@@ -37,7 +38,7 @@ vector<string> UsersManager::splitString(stringstream &ss, char delimiter) {
   return tokens;
 }
 
-int UsersManager::userExist(string &username, string &password) {
+int UsersManager::userExist(string &username, string &password) const {
   for (auto it : users) {
     if (it.second.getUsername() == username &&
         it.second.getPassword() == password) {
@@ -59,7 +60,7 @@ bool UsersManager::login(User &user) {
   return false;
 }
 
-bool UsersManager::userExist(int id) {
+bool UsersManager::userExist(int id) const {
   for (auto it : users) {
     if (it.first == id)
       return true;
@@ -67,7 +68,7 @@ bool UsersManager::userExist(int id) {
   return false;
 }
 
-bool UsersManager::AllowAnonymousQuestions(int id) {
+bool UsersManager::AllowAnonymousQuestions(int id) const {
   for (auto it : users) {
     if (it.first == id)
       return it.second.getAllowAnonymousQuestions();
@@ -117,7 +118,7 @@ bool UsersManager::signup(User &user) {
   return true;
 }
 
-void UsersManager::listAllUsers() {
+void UsersManager::listAllUsers() const {
   for (auto it : users) {
     it.second.print();
   }
