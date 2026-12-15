@@ -10,10 +10,11 @@ private:
 public:
   // SessionManager() = delete;
   void printAll();
-  void insert(Session&);
+  void insert(Session &);
   Session selectSession(int);
-  void startSession(Session&);
+  void startSession(Session &);
   void sessionMenu();
   int getNumberOfSession();
-  Session& findSession(int);
+  Session &findSession(int);
+  void handleSessionSelection();
 };

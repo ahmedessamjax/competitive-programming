@@ -1,5 +1,7 @@
 #pragma once
 #include "Book.h"
+#include "Session.h"
+
 
 class BookManager {
 private:
@@ -11,4 +13,5 @@ public:
   Book selectBook(int);
   int getSize();
   void addBook();
+  Session handleBookSelection();
 };

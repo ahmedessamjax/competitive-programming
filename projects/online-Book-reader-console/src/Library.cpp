@@ -64,9 +64,10 @@ void Library::handleCustomerMenu() {
     if (choice == 1)
       CurrentUser.viewProfile();
     else if (choice == 2) {
-      handleSessionSelection();
+      sManager.handleSessionSelection();
     } else if (choice == 3) {
-      Session s = handleBookSelection();
+      // Session s = handleBookSelection();
+      Session s = bManager.handleBookSelection();
       sManager.startSession(s);
       sManager.insert(s);
     } else
@@ -74,23 +75,23 @@ void Library::handleCustomerMenu() {
   }
 }
 
-Session Library::handleBookSelection() {
-  bManager.printAll();
-  int endRange = bManager.getSize();
-  cout << "Enter Number in range [1-" << endRange << "]\n";
-  int bookIdx;
-  cin >> bookIdx;
-  time_t now = time(nullptr);
-  return Session(bManager.selectBook(bookIdx - 1), 1, now);
-}
+// Session Library::handleBookSelection() {
+//   bManager.printAll();
+//   int endRange = bManager.getSize();
+//   cout << "Enter Number in range [1-" << endRange << "]\n";
+//   int bookIdx;
+//   cin >> bookIdx;
+//   time_t now = time(nullptr);
+//   return Session(bManager.selectBook(bookIdx - 1), 1, now);
+// }
 
-void Library::handleSessionSelection() {
-  sManager.printAll();
-  printf("Which Session to open?\n");
-  int endRange = sManager.getNumberOfSession();
-  printf("Enter number in range [1-%d]\n", endRange);
-  int idx;
-  cin >> idx;
-  Session &session = sManager.findSession(idx);
-  sManager.startSession(session);
-}
+// void Library::handleSessionSelection() {
+//   sManager.printAll();
+//   printf("Which Session to open?\n");
+//   int endRange = sManager.getNumberOfSession();
+//   printf("Enter number in range [1-%d]\n", endRange);
+//   int idx;
+//   cin >> idx;
+//   Session &session = sManager.findSession(idx);
+//   sManager.startSession(session);
+// }

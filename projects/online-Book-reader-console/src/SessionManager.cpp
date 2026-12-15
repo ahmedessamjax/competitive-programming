@@ -38,5 +38,18 @@ void SessionManager::sessionMenu() {
     printf("%s%s\n", string(10, ' ').c_str(), sentence.c_str());
   }
 }
-Session &SessionManager::findSession(int idx) { return this->sessions[idx-1]; }
+Session &SessionManager::findSession(int idx) {
+  return this->sessions[idx - 1];
+}
 int SessionManager::getNumberOfSession() { return sessions.size(); }
+
+void SessionManager::handleSessionSelection() {
+  this->printAll();
+  printf("Which Session to open?\n");
+  int endRange = this->getNumberOfSession();
+  printf("Enter number in range [1-%d]\n", endRange);
+  int idx;
+  cin >> idx;
+  Session &session = this->findSession(idx);
+  this->startSession(session);
+}
