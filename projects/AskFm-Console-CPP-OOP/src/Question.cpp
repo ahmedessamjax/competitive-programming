@@ -32,8 +32,8 @@ Question::Question(const vector<string> &tokens) {
   this->anonymousQuestion = stoi(tokens[6]);
 }
 
-string Question::getAns() { return this->ans; }
-bool Question::getAnonymous() { return this->anonymousQuestion; }
+string Question::getAns() const { return this->ans; }
+bool Question::getAnonymous() const { return this->anonymousQuestion; }
 string Question::getBody() { return this->body; }
 
 void Question::print(bool thread) {
@@ -45,10 +45,10 @@ void Question::print(bool thread) {
   printAns();
 }
 
-int Question::getId() { return this->id; }
-int Question::getFromId() { return this->from; }
-int Question::getToId() { return this->to; }
-int Question::getParentId() { return this->parentId; }
+int Question::getId() const { return this->id; }
+int Question::getFromId() const { return this->from; }
+int Question::getToId() const { return this->to; }
+int Question::getParentId() const { return this->parentId; }
 
 void Question::printThreadQuestion() {
   cout << string(10, ' ') << "Thread: ";
@@ -59,7 +59,7 @@ void Question::printThreadQuestion() {
 
 void Question::setAns(string ans) { this->ans = ans; }
 
-void Question::printBody() {
+void Question::printBody() const {
   string fromString = "user id(" + to_string(this->from) + ")";
   if (this->from == -1)
     fromString = "ANONNYMOUS";

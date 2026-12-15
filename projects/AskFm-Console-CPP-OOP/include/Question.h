@@ -8,7 +8,6 @@ class Question {
 private:
   int id;
   int parentId;
-  // int order;
   int from;
   int to;
   bool anonymousQuestion;
@@ -20,15 +19,17 @@ public:
   Question(const vector<string> &);
   Question &operator=(const Question &anotherQuestion);
   void print(bool thread = false);
-  int getId();
-  int getFromId();
-  int getToId();
-  int getParentId();
-  string getAns();
-  void setAns(string);
-  bool getAnonymous();
-  void printThreadQuestion();
+  // setters and getters
+  int getId() const;
+  int getFromId() const;
+  int getToId() const;
+  int getParentId() const;
   string getBody();
-  void printBody();
+  string getAns() const;
+  bool getAnonymous() const;
+
+  void setAns(string);
+  void printThreadQuestion();
+  void printBody() const;
   void printAns();
 };
