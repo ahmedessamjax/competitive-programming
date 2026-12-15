@@ -16,12 +16,13 @@ public:
   User();
   User(const vector<string> &);
   User &operator=(const User &);
-  int getId();
-  string getName();
-  string getPassword();
-  string getUsername();
-  string getEmail();
-  bool getAllowAnonymousQuestions();
-
-  void print();
+  // setters and getters
+  int getId() const;
+  string getName() const;
+  string getPassword() const;
+  string getUsername() const;
+  string getEmail() const;
+  bool getAllowAnonymousQuestions() const;
+  // methods
+  void print() const;
 };
