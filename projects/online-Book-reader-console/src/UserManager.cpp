@@ -1,9 +1,10 @@
 #include "UserManager.h"
 #include <iostream>
+#include <userType.h>
 using namespace std;
 
 UserManager::UserManager() {
-  this->users.push_back(User("ahmed", "111", "ahmedessam", "ahmed@mail.com"));
+  this->users.push_back(User("ahmed", "111", "ahmedessam", "ahmed@mail.com", userType::ADMIN));
   this->numberOfUsers = 1;
 }
 
@@ -68,3 +69,9 @@ User UserManager::handleLogin() {
   return currentUser;
 }
 int UserManager::getNumberOfUsers() { return users.size(); }
+
+void UserManager::printLoginMenu() {
+  cout << "Menu\n";
+  cout << "1: Login\n";
+  cout << "2: SignUp\n";
+}

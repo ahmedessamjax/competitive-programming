@@ -16,5 +16,6 @@ public:
   Book();
   Book(string, string, string, int, vector<string>);
   int getNumberOfPages();
+  string getBookTitle();
   void print();
 };

@@ -1,4 +1,5 @@
 #include "Session.h"
+#include <ctime>
 #include <iostream>
 
 using namespace std;
@@ -22,4 +23,10 @@ void Session::previousPage() {
     return;
   else
     this->CurrentPage--;
+}
+
+void Session::print() {
+  char *date = ctime(&this->dateTime);
+  printf("%s | page: %d/%d | %s", this->book.getBookTitle().c_str(),
+         this->CurrentPage, this->book.getNumberOfPages(), date);
 }

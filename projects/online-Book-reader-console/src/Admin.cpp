@@ -1,9 +1,9 @@
 #include "Admin.h"
+#include "userType.h"
 
-Admin::Admin() {
-  this->username = "ahmed";
-  this->password = "111";
-  this->email = "ahmed@mail.com";
-  this->name = "Ahmed Essam";
-  User(this->username, this->password, this->name, this->email, type::ADMIN);
-}
+Admin::Admin()
+    : User("ahmed", "111", "Ahmed Essam", "ahmed@mail.com", userType::ADMIN) {}
+
+void Admin::addBook() {}
+
+Admin::~Admin() = default;

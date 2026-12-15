@@ -3,8 +3,10 @@
 
 using namespace std;
 
+User::User() {}
+
 User::User(string username, string password, string name, string email,
-           type usertype) {
+           userType usertype) {
   this->username = username;
   this->password = password;
   this->name = name;
@@ -20,9 +22,11 @@ void User::viewProfile() {
 
 string User::getType() {
   string type = "Customer";
-  if (this->usertype == type::ADMIN)
+  if (this->usertype == userType::ADMIN)
     type = "Admin";
   return type;
 }
 
 string User::getName() { return this->name; }
+string User::getUsername() { return this->username; }
+string User::getPassword() { return this->password; }

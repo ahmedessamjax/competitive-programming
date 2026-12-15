@@ -1,4 +1,5 @@
 #pragma once
+#include "userType.h"
 #include <string>
 using namespace std;
 
@@ -10,11 +11,11 @@ protected:
   string password;
   string name;
   string email;
-  type usertype;
+  userType usertype;
 
 public:
   User();
-  User(string, string, string, string, type = type::CUSTOMER);
+  User(string, string, string, string, userType = userType::CUSTOMER);
   string getPassword();
   string getUsername();
   string getType();

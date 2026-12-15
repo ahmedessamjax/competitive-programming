@@ -10,3 +10,7 @@ Book::Book(string isbn, string title, string authorName, int numberOfPages,
 }
 
 int Book::getNumberOfPages() { return this->numberOfPages; }
+
+Book::Book() {}
+void Book::print() { printf("%s\n", this->title.c_str()); }
+string Book::getBookTitle() { return this->title; }

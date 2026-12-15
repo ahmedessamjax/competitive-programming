@@ -38,4 +38,5 @@ void SessionManager::sessionMenu() {
     printf("%s%s\n", string(10, ' ').c_str(), sentence.c_str());
   }
 }
-Session& SessionManager::findSession(int idx) { return this->sessions[idx]; }
+Session &SessionManager::findSession(int idx) { return this->sessions[idx-1]; }
+int SessionManager::getNumberOfSession() { return sessions.size(); }

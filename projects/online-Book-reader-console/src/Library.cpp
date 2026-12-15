@@ -27,7 +27,7 @@ void Library::printLoginMenu() {
 
 void Library::handleAdminMenu() {
   while (true) {
-    printf("Hello %s | Admin View\n\n", this->CurrentUser.getName().c_str());
+    printf("\nHello %s | Admin View\n\n", this->CurrentUser.getName().c_str());
     vector<string> menu{"1: View Profile", "2: Add Book", "3: LogOut"};
     for (auto sentence : menu) {
       cout << string(10, ' ') << sentence;
@@ -48,7 +48,7 @@ void Library::handleAdminMenu() {
 }
 void Library::handleCustomerMenu() {
   while (true) {
-    printf("Hello %s | User View\n\n", this->CurrentUser.getName().c_str());
+    printf("\nHello %s | User View\n\n", this->CurrentUser.getName().c_str());
     vector<string> menu{"1: View Profile",
                         "2: List & Select My Reading History",
                         "3: List & Select from Available Books", "4: LogOut"};
@@ -56,6 +56,7 @@ void Library::handleCustomerMenu() {
       cout << string(10, ' ') << sentence;
       cout << endl;
     }
+    cout << "Enter number in range[1-4]: ";
     int choice;
     cin >> choice;
     if (!(choice >= 1 and choice <= 4))
@@ -76,7 +77,7 @@ void Library::handleCustomerMenu() {
 Session Library::handleBookSelection() {
   bManager.printAll();
   int endRange = bManager.getSize();
-  cout << "Enter Number in range [1-]" << endRange << "]\n";
+  cout << "Enter Number in range [1-" << endRange << "]\n";
   int bookIdx;
   cin >> bookIdx;
   time_t now = time(nullptr);

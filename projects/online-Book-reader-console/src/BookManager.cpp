@@ -5,9 +5,8 @@ using namespace std;
 void BookManager::printAll() {
   int idx = 1;
   for (auto book : books) {
-    cout << idx << ". ";
+    cout << idx++ << ". ";
     book.print();
-    cout << '\n';
   }
 }
 
@@ -28,6 +27,7 @@ void BookManager::addBook() {
   cin >> numberOfPages;
   vector<string> pages;
   for (int i = 0; i < numberOfPages; i++) {
+    cout << "Enter page #" << i+1 << ": ";
     string page;
     cin >> page;
     pages.push_back(page);
