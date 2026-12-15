@@ -20,14 +20,14 @@ private:
 
 public:
   QuesitonsManager();
-  vector<string> splitString(stringstream &, char);
-  void init();
-  void askQuestion(User &user);
+  vector<string> splitString(stringstream &, char) const;
+  void init() ;
+  void askQuestion(User &user) ;
   void deleteQuestion(User &user);
   void printAllQuestionFromMe(User &);
   void printAllQuestionToMe(User &);
-  void feed();
+  void feed() const;
   void answerQuestion(User &);
-  Question checkQuestion(int);
+  // Question checkQuestion(int) const;
   void refreshFile();
 };

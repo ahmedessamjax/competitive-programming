@@ -33,7 +33,8 @@ void QuesitonsManager::init() {
   this->QuestionCount = allQuesitons.size();
 }
 
-vector<string> QuesitonsManager::splitString(stringstream &ss, char delimiter) {
+vector<string> QuesitonsManager::splitString(stringstream &ss,
+                                             char delimiter) const {
   string token;
   vector<string> tokens;
   while (getline(ss, token, delimiter)) {
@@ -138,7 +139,7 @@ void QuesitonsManager::printAllQuestionToMe(User &user) {
   }
 }
 
-void QuesitonsManager::feed() {
+void QuesitonsManager::feed() const {
   for (auto [id, qs] : questions) {
     if (qs.size() > 1) {
       cout << "Thread Parent ";
