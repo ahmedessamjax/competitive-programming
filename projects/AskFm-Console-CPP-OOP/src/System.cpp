@@ -24,11 +24,10 @@ void System::loginMenu(User &user) {
     printLoginMenu();
     int option;
     cin >> option;
-    if (option)
       if (option == 1)
         success = uManager.login(user);
       else
-        success = uManager.signup(user);
+        uManager.signup(user);
   }
   optionsMenu(user);
 }

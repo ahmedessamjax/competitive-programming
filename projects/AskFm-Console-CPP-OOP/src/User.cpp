@@ -5,22 +5,23 @@
 using namespace std;
 
 User::User() {
-  name = username = password = email = "";
+  name = username = password = email = "x";
   id = -1;
   allowAnonymousQuestions = false;
 }
 
 User::User(const vector<string> &tokens) {
-  id = stoi(tokens[0]);
-  username = tokens[1];
-  password = tokens[2];
-  name = tokens[3];
-  email = tokens[4];
-  allowAnonymousQuestions = stoi(tokens[5]);
+  this->id = stoi(tokens[0]);
+  this->username = tokens[1];
+  this->password = tokens[2];
+  this->name = tokens[3];
+  this->email = tokens[4];
+  this->allowAnonymousQuestions = stoi(tokens[5]);
 }
 
 User &User::operator=(const User &anotheruser) {
   this->id = anotheruser.id;
+  this->name = anotheruser.name;
   this->username = anotheruser.username;
   this->password = anotheruser.password;
   this->email = anotheruser.email;

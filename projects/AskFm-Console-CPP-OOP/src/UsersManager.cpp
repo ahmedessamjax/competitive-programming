@@ -7,7 +7,7 @@ using namespace std;
 
 UsersManager::UsersManager() {
   this->userCount = 0;
-  this->usersFileName = "users.txt";
+  this->usersFileName = "Users.txt";
   this->users.clear();
   this->delimiter = ';';
   init();
@@ -15,7 +15,7 @@ UsersManager::UsersManager() {
 void UsersManager::init() {
   ifstream usersFileReader(usersFileName, ios::in);
   if (!usersFileReader) {
-    std::cout << "Can't Open Users File\n";
+    std::cout << "Can't Open Users File userfile\n";
     return;
   }
   string line;
@@ -48,7 +48,7 @@ int UsersManager::userExist(string &username, string &password) {
 }
 
 bool UsersManager::login(User &user) {
-  cout << "Enter username & password";
+  cout << "Enter username & password: ";
   string username, password;
   cin >> username >> password;
   int id = userExist(username, password);
@@ -77,11 +77,11 @@ bool UsersManager::AllowAnonymousQuestions(int id) {
 
 void UsersManager::refreshFile() {
   ofstream writer(this->usersFileName, ios::trunc);
-  for (int i = 0; i < users.size(); i++) {
-    writer << users[i].getId() << delimiter << users[i].getUsername()
-           << delimiter << users[i].getPassword() << delimiter
-           << users[i].getName() << delimiter << users[i].getEmail()
-           << users[i].getAllowAnonymousQuestions() << '\n';
+  for (auto [id, user] : users) {
+    writer << user.getId() << delimiter << user.getUsername() << delimiter
+           << user.getPassword() << delimiter << user.getName() << delimiter
+           << user.getEmail() << delimiter << user.getAllowAnonymousQuestions()
+           << '\n';
   }
   init();
 }
@@ -125,7 +125,7 @@ void UsersManager::listAllUsers() {
 UsersManager::~UsersManager() {
   ofstream userFileWriter(usersFileName, ios::trunc);
   if (!userFileWriter.is_open()) {
-    cout << "Can't Open Users File\n";
+    cout << "Can't Open Users File userwriter\n";
     return;
   }
   for (auto it : users) {

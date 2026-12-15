@@ -8,7 +8,7 @@ class Question {
 private:
   int id;
   int parentId;
-  int order;
+  // int order;
   int from;
   int to;
   bool anonymousQuestion;

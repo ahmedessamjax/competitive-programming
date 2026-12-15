@@ -1,6 +1,6 @@
 #pragma once
-#include<string>
-#include<vector>
+#include <string>
+#include <vector>
 
 using namespace std;
 class User {
@@ -11,16 +11,17 @@ private:
   string email;
   int id;
   bool allowAnonymousQuestions;
-  public:
-    User();
-    User(const vector<string>&);
-    User& operator=(const User&);
-    int getId();
-    string getName();
-    string getPassword();
-    string getUsername();
-    string getEmail();
-    bool getAllowAnonymousQuestions();
-    
-    void print();
+
+public:
+  User();
+  User(const vector<string> &);
+  User &operator=(const User &);
+  int getId();
+  string getName();
+  string getPassword();
+  string getUsername();
+  string getEmail();
+  bool getAllowAnonymousQuestions();
+
+  void print();
 };

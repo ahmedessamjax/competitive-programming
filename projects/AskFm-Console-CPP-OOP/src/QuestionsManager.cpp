@@ -6,11 +6,14 @@ using namespace std;
 
 QuesitonsManager::QuesitonsManager() {
   QuestionCount = 0;
-  questionFileName = "questions.txt";
-  questions.clear();
+  questionFileName = "Questions.txt";
+  delimiter = ';';
+  init();
 }
 
 void QuesitonsManager::init() {
+  questions.clear();
+  allQuesitons.clear();
   ifstream questionFileReader(questionFileName, ios::in);
   if (!questionFileReader.is_open()) {
     cout << "Can't Open Question File\n";
@@ -19,11 +22,15 @@ void QuesitonsManager::init() {
   string line;
   while (getline(questionFileReader, line)) {
     stringstream ss(line);
-    Question question(splitString(ss, ';'));
+    Question question(splitString(ss, delimiter));
     allQuesitons.push_back(question);
+    if (question.getParentId() == -1) {
+      questions[question.getId()].push_back(question);
+    } else
+      questions[question.getParentId()].push_back(question);
   }
-  this->QuestionCount = allQuesitons.size();
   questionFileReader.close();
+  this->QuestionCount = allQuesitons.size();
 }
 
 vector<string> QuesitonsManager::splitString(stringstream &ss, char delimiter) {
@@ -45,29 +52,27 @@ void QuesitonsManager::askQuestion(User &user) {
     cout << "No user with such ID\n";
     return;
   }
+  bool anonymousQuestion = false;
   if (!uManager.AllowAnonymousQuestions(id)) {
     cout << "NOTE: Anonymous Questions are not allowed for this user\n";
+  } else {
+    cout << "Would you like to ask this Question Anonymously?(y,n): ";
+    char choice;
+    cin >> choice;
+    if (choice == 'y' || choice == 'Y')
+      anonymousQuestion = true;
   }
-  cout << "Would you like to ask this Question Anonymously?(y,n): ";
-  char choice;
-  cin >> choice;
-  bool anonymousQuestion = false;
-  if (choice == 'y' || choice == 'Y')
-    anonymousQuestion = true;
   cout << "For Thread Question: Enter Question Id or -1 for a new Question: ";
   int thread;
   cin >> thread;
   cout << "Enter Question Text: ";
   string questionBody;
-  cin >> questionBody;
+  cin.ignore(256, '\n');
+  getline(cin, questionBody);
   Question question(thread, QuestionCount + 1, user.getId(), id, questionBody,
                     " ", anonymousQuestion);
   allQuesitons.push_back(question);
   refreshFile();
-  //   if (thread == -1) {
-  //     thread = ++QuestionCount;
-  //   }
-  //   questions[thread].push_back(question);
 }
 
 void QuesitonsManager::deleteQuestion(User &user) {
@@ -91,28 +96,34 @@ void QuesitonsManager::deleteQuestion(User &user) {
       tmpQ.push_back(allQuesitons[i]);
   }
   allQuesitons = tmpQ;
+
   refreshFile();
 }
 
 void QuesitonsManager::printAllQuestionFromMe(User &user) {
-  set<int> printed;
+  init();
   for (int i = 0; i < allQuesitons.size(); i++) {
     if (allQuesitons[i].getFromId() == user.getId()) {
       string anonymusString = " !QA ";
       if (allQuesitons[i].getAnonymous() == 0)
         anonymusString = "";
-      printf("Question Id(%d)%sto user id(%d) %s Question: %s\n",
-             allQuesitons[i].getId(), anonymusString, allQuesitons[i].getToId(),
-             allQuesitons[i].getBody());
+      printf("Question Id(%d) %sto user id(%d) Question: %s\n",
+             allQuesitons[i].getId(), anonymusString.c_str(),
+             allQuesitons[i].getToId(), allQuesitons[i].getBody().c_str());
     }
   }
 }
 
 void QuesitonsManager::printAllQuestionToMe(User &user) {
-  for (int i = 0; i < questions.size(); i++) {
+  init();
+  set<int> printed;
+  for (int i = 0; i < (int)allQuesitons.size(); i++) {
     if (allQuesitons[i].getToId() == user.getId()) {
-      if (allQuesitons[i].getParentId() == -1)
-        allQuesitons[i].print();
+      if (printed.count(allQuesitons[i].getId()))
+        continue;
+      if (allQuesitons[i].getParentId() == -1 &&
+          questions[allQuesitons[i].getId()].size() < 2)
+        allQuesitons[i].print(), printed.insert(allQuesitons[i].getId());
       else {
         vector<Question> qs = questions[allQuesitons[i].getParentId()];
         for (int i = 0; i < qs.size(); i++) {
@@ -120,6 +131,7 @@ void QuesitonsManager::printAllQuestionToMe(User &user) {
             qs[i].print(true);
           else
             qs[i].print();
+          printed.insert(qs[i].getId());
         }
       }
     }
@@ -136,6 +148,7 @@ void QuesitonsManager::feed() {
 }
 
 void QuesitonsManager::answerQuestion(User &user) {
+  init();
   cout << "Enter Question Id or -1 to Cancel: ";
   int qId;
   cin >> qId;
@@ -147,7 +160,8 @@ void QuesitonsManager::answerQuestion(User &user) {
       }
       cout << "Enter Answer: ";
       string ans;
-      cin >> ans;
+      cin.ignore(256, '\n');
+      getline(cin, ans);
       allQuesitons[i].setAns(ans);
     }
   }
@@ -156,12 +170,18 @@ void QuesitonsManager::answerQuestion(User &user) {
 
 void QuesitonsManager::refreshFile() {
   ofstream writer(this->questionFileName, ios::trunc);
+  if (!writer.is_open()) {
+    cout << "Can't Open Quesitons File\n";
+    return;
+  }
   for (int i = 0; i < allQuesitons.size(); i++) {
     writer << allQuesitons[i].getParentId() << delimiter
+           << allQuesitons[i].getId() << delimiter
            << allQuesitons[i].getFromId() << delimiter
            << allQuesitons[i].getToId() << delimiter
            << allQuesitons[i].getBody() << delimiter << allQuesitons[i].getAns()
            << delimiter << allQuesitons[i].getAnonymous() << '\n';
   }
+  writer.close();
   init();
 }

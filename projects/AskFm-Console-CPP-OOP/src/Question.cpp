@@ -3,7 +3,7 @@
 using namespace std;
 
 Question::Question()
-    : parentId(-1), id(-1), from(-1), to(-1), order(0), ans(" "), body(" "),
+    : parentId(-1), id(-1), from(-1), to(-1), ans(" "), body(" "),
       anonymousQuestion(false) {}
 
 Question::Question(int parentId, int id, int from, int to, string body,
@@ -19,7 +19,6 @@ Question &Question::operator=(const Question &anotherQuestion) {
   this->body = anotherQuestion.body;
   this->from = anotherQuestion.from;
   this->anonymousQuestion = anotherQuestion.anonymousQuestion;
-  this->order = anotherQuestion.order;
   return *this;
 }
 
@@ -35,7 +34,7 @@ Question::Question(const vector<string> &tokens) {
 
 string Question::getAns() { return this->ans; }
 bool Question::getAnonymous() { return this->anonymousQuestion; }
-string Question::getBody() { return this->getBody(); }
+string Question::getBody() { return this->body; }
 
 void Question::print(bool thread) {
   if (this->parentId != -1 && thread) {
@@ -64,10 +63,13 @@ void Question::printBody() {
   string fromString = "user id(" + to_string(this->from) + ")";
   if (this->from == -1)
     fromString = "ANONNYMOUS";
-  printf("Question ID(%d) from %s  Question: %s.\n", this->id, fromString,
-         this->body);
+  printf("Question ID(%d) from %s  Question: %s.\n", this->id,
+         fromString.c_str(), this->body.c_str());
 }
 
 void Question::printAns() {
-  printf("%s Answer: %s\n\n", string(10, ' '), this->ans);
+  string answer = this->ans.c_str();
+  if (ans == " ")
+    ans = "NOT ANSWERED YET";
+  printf("%s Answer: %s\n\n", string(10, ' ').c_str(), this->ans.c_str());
 }

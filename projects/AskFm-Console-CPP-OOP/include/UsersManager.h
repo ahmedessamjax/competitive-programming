@@ -10,8 +10,6 @@ private:
   char delimiter;
   map<int, User> users;
   string usersFileName;
-  //   bool userExist(User&);
-  //   bool userExist(string&, string&);
   int userExist(string &, string &);
 
 public:
@@ -21,8 +19,8 @@ public:
   void refreshFile();
   bool login(User &);
   bool signup(User &);
-  vector<string> splitString(stringstream &, char);
   void listAllUsers();
   bool AllowAnonymousQuestions(int);
+  vector<string> splitString(stringstream &, char);
   ~UsersManager();
 };
